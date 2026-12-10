@@ -1628,6 +1628,8 @@ var NEWS = [
   var input=document.getElementById('gate-input');
   var btn=document.getElementById('gate-btn');
   var err=document.getElementById('gate-error');
+  var ABERTO=true; /* 10/12/2026: Portal aberto para apresentação, a pedido do Fred. Voltar para false para religar a senha. */
+  if(ABERTO){ gate.style.display='none'; return; }
   try{ if(localStorage.getItem(KEY)==='1'){ gate.style.display='none'; return; } }catch(e){}
   gate.style.display='flex'; document.body.style.overflow='hidden';
   function tryLogin(){
