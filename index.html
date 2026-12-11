@@ -323,7 +323,36 @@
       .news-card-headline{font-size:16px;} .news-card-excerpt{font-size:14px;}
     }
     @media(max-width:500px){ .product-grid{grid-template-columns:1fr;} }
-  </style>
+  /* Pergunte ao Portal: Hero */
+.ask-box { background:#fff; border-radius:16px; padding:8px 8px 8px 20px; display:flex; align-items:center; gap:10px; box-shadow:0 14px 40px rgba(0,0,0,.28); max-width:560px; width:100%; box-sizing:border-box; }
+.ask-box input { flex:1; border:0; outline:0; font:500 16px Inter,sans-serif; color:var(--navy); background:transparent; padding:12px 0; min-width:0; }
+.ask-box input::placeholder { color:rgba(0,39,110,.45); }
+.ask-box button { background:var(--yellow); color:var(--navy); border:0; border-radius:11px; font:800 14px Inter,sans-serif; padding:14px 22px; cursor:pointer; white-space:nowrap; }
+.ask-box button:disabled { opacity:.5; cursor:wait; }
+.ask-label { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--yellow); margin-bottom:12px; }
+.ask-label .dot { width:8px; height:8px; border-radius:50%; background:#3ddc84; box-shadow:0 0 0 4px rgba(61,220,132,.18); }
+.ask-chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 30px; max-width:600px; }
+.ask-chips button { background:rgba(255,255,255,.08); color:rgba(255,255,255,.85); border:1px solid rgba(255,255,255,.16); border-radius:999px; font:500 13px Inter,sans-serif; padding:8px 14px; cursor:pointer; text-align:left; }
+.ask-chips button:hover { background:rgba(254,218,20,.16); border-color:rgba(254,218,20,.5); color:#fff; }
+/* Painel de respostas */
+.ask-section { background:#f4f6fb; border-bottom:1px solid #e3e8f2; display:none; }
+.ask-section.on { display:block; }
+.ask-wrap { max-width:880px; margin:0 auto; padding:36px 40px 40px; }
+.ask-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+.ask-head h2 { font-size:20px; font-weight:900; color:var(--navy); letter-spacing:-.02em; margin:0; }
+.ask-head button { background:none; border:0; color:rgba(0,39,110,.55); font:600 13px Inter,sans-serif; cursor:pointer; }
+.ask-msg { margin:0 0 14px; line-height:1.6; font-size:15px; }
+.ask-msg.u { margin-left:auto; max-width:75%; width:fit-content; background:var(--navy); color:#fff; border-radius:16px 16px 4px 16px; padding:12px 16px; }
+.ask-msg.a { background:#fff; border:1px solid #e3e8f2; border-radius:16px; padding:20px 24px; color:#1b2433; box-shadow:0 4px 16px rgba(0,39,110,.05); }
+.ask-msg.a p { margin:0 0 10px; } .ask-msg.a ul { margin:0 0 12px; padding-left:20px; } .ask-msg.a li { margin:0 0 6px; }
+.ask-msg.a strong { color:var(--navy); }
+.ask-msg.a .fontes { margin-top:14px; padding-top:12px; border-top:1px dashed #e3e8f2; font-size:12px; color:rgba(0,39,110,.55); }
+.ask-msg.erro { color:#b3261e; }
+.ask-pensando { color:rgba(0,39,110,.55); font-style:italic; }
+.ask-follow { margin-top:20px; box-shadow:0 6px 20px rgba(0,39,110,.10); max-width:none; border:1px solid #e3e8f2; }
+.ask-nota { font-size:12px; color:rgba(0,39,110,.5); margin-top:12px; }
+@media(max-width:900px){ .ask-wrap{padding:28px 20px;} .ask-box button{padding:13px 16px;} .ask-msg.u{max-width:90%;} }
+</style>
 </head>
 <body>
 
@@ -440,7 +469,17 @@
     <div class="hero-text">
       <div class="hero-eyebrow">Portal do Lojista · você-mais+</div>
       <h1 class="hero-title">Venda com<br><span class="hero-highlight">argumento.</span></h1>
-      <p class="hero-sub">113 fichas completas, alegações autorizadas e inteligência de mercado. Tudo em um lugar, atualizado em tempo real.</p>
+      <p class="hero-sub">Pergunte qualquer coisa sobre produto, cliente ou argumento. A resposta vem das 113 fichas, dos estudos e das News do Portal.</p>
+      <div class="ask-label"><span class="dot"></span>Pergunte ao Portal</div>
+      <form class="ask-box" id="ask-form" autocomplete="off">
+        <input id="ask-q" type="text" placeholder="Ex.: cliente acorda de madrugada, o que eu ofereço?" aria-label="Sua pergunta">
+        <button type="submit" id="ask-b">Perguntar</button>
+      </form>
+      <div class="ask-chips" id="ask-chips">
+        <button type="button">Como vender cúrcuma para quem treina?</button>
+        <button type="button">Qual a diferença do colágeno Verisol?</button>
+        <button type="button">Cliente quer mais disposição, o que indico?</button>
+      </div>
       <div class="hero-stats">
         <div class="hero-stat"><span class="hero-stat-num">113</span><span class="hero-stat-label">Produtos</span></div>
         <div class="hero-stat"><span class="hero-stat-num">6</span><span class="hero-stat-label">Linhas</span></div>
@@ -456,6 +495,17 @@
         <span class="hero-vis-chip-label">produtos com<br>ficha completa</span>
       </div>
     </div>
+  </div>
+</section>
+<section class="ask-section" id="ask-section">
+  <div class="ask-wrap">
+    <div class="ask-head"><h2>Pergunte ao Portal</h2><button type="button" id="ask-limpar">Nova conversa</button></div>
+    <div id="ask-chat"></div>
+    <form class="ask-box ask-follow" id="ask-form2" autocomplete="off">
+      <input id="ask-q2" type="text" placeholder="Continue a conversa..." aria-label="Continuar">
+      <button type="submit" id="ask-b2">Perguntar</button>
+    </form>
+    <div class="ask-nota">Conteúdo de formação para o lojista. Com o cliente, use a fala pronta indicada na resposta.</div>
   </div>
 </section>
 
@@ -742,7 +792,7 @@ var NEWS = [
 
 /* GATE */
 (function(){
-  var PASS='vocemais_informado', KEY='vm_lojista_ok';
+  var PASS='vocemais_informado', KEY='vm_lojista_ok'; window.__vmSenha=PASS;
   var gate=document.getElementById('gate');
   var input=document.getElementById('gate-input');
   var btn=document.getElementById('gate-btn');
@@ -1047,6 +1097,72 @@ document.querySelectorAll('.lf-btn').forEach(function(btn) {
     applyFilters();
   });
 });
+</script>
+<script>
+/* Pergunte ao Portal: conversa com a função no Netlify (resposta em streaming) */
+(function(){
+  var API = 'https://vm-portal-assistente.netlify.app/api/perguntar';
+  var hist = [], ocupado = false;
+  var sec = document.getElementById('ask-section'), chat = document.getElementById('ask-chat');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function md(t){
+    var linhas = esc(t).split('\n'), out = [], lista = false;
+    linhas.forEach(function(l){
+      l = l.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/^#{1,4}\s*(.+)$/,'<strong>$1</strong>');
+      var m = l.match(/^\s*[-*•]\s+(.*)$/);
+      if (m){ if(!lista){out.push('<ul>');lista=true;} out.push('<li>'+m[1]+'</li>'); return; }
+      if (lista){out.push('</ul>');lista=false;}
+      if (l.trim()) out.push('<p>'+l+'</p>');
+    });
+    if (lista) out.push('</ul>');
+    return out.join('');
+  }
+  function add(cls, html){ var d=document.createElement('div'); d.className='ask-msg '+cls; d.innerHTML=html; chat.appendChild(d); return d; }
+  function travar(v){ ['ask-b','ask-b2'].forEach(function(id){ document.getElementById(id).disabled=v; }); ocupado=v; }
+  function falhou(p, msg){ p.classList.add('erro'); p.textContent = msg; hist.pop(); }
+  function enviar(texto){
+    texto = (texto||'').trim(); if(!texto || ocupado) return;
+    sec.classList.add('on');
+    add('u', esc(texto)); hist.push({role:'user', text:texto});
+    document.getElementById('ask-q').value=''; document.getElementById('ask-q2').value='';
+    travar(true);
+    var p = add('a', '<span class="ask-pensando">Consultando as fichas, os estudos e as News...</span>');
+    p.scrollIntoView({behavior:'smooth', block:'start'});
+    var texto_r = '', fontes = null, erro = null, buf = '';
+    function linha(l){
+      l = l.trim(); if(!l) return;
+      try { var j = JSON.parse(l); } catch(e){ return; }
+      if (j.t){ texto_r += j.t; p.innerHTML = md(texto_r); }
+      if (j.fontes) fontes = j.fontes;
+      if (j.erro) erro = j.erro;
+    }
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({senha:window.__vmSenha||'',historico:hist})})
+      .then(function(r){
+        if (!r.body || !r.body.getReader) return r.text().then(function(t){ t.split('\n').forEach(linha); });
+        var rd = r.body.getReader(), dec = new TextDecoder();
+        function ler(){ return rd.read().then(function(x){
+          if (x.done){ linha(buf); return; }
+          buf += dec.decode(x.value, {stream:true});
+          var i; while((i = buf.indexOf('\n')) >= 0){ linha(buf.slice(0,i)); buf = buf.slice(i+1); }
+          return ler();
+        }); }
+        return ler();
+      })
+      .then(function(){
+        if (erro && !texto_r){ falhou(p, erro); return; }
+        if (!texto_r){ falhou(p, 'Não veio resposta. Tente de novo em instantes.'); return; }
+        var f = (fontes && fontes.length) ? '<div class="fontes">Base consultada: '+esc(fontes.slice(0,6).join(' · '))+'</div>' : '';
+        p.innerHTML = md(texto_r) + f;
+        hist.push({role:'assistant', text:texto_r});
+      })
+      .catch(function(){ falhou(p, 'Não consegui falar com o assistente. Confira a internet e tente de novo.'); })
+      .finally(function(){ travar(false); });
+  }
+  document.getElementById('ask-form').addEventListener('submit', function(e){ e.preventDefault(); enviar(document.getElementById('ask-q').value); });
+  document.getElementById('ask-form2').addEventListener('submit', function(e){ e.preventDefault(); enviar(document.getElementById('ask-q2').value); });
+  document.getElementById('ask-chips').addEventListener('click', function(e){ if(e.target.tagName==='BUTTON') enviar(e.target.textContent); });
+  document.getElementById('ask-limpar').addEventListener('click', function(){ hist=[]; chat.innerHTML=''; sec.classList.remove('on'); window.scrollTo({top:0,behavior:'smooth'}); document.getElementById('ask-q').focus(); });
+})();
 </script>
 </body>
 </html>
